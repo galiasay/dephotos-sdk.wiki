@@ -4,11 +4,26 @@
 ## Resources
 Каждый ресурсный объект представляет собой один ресурс Depositphots (например: `user`, `item`, `lightbox`). Они содержат методы, которые можно над ним выполнять.
 
-## Requests
-Для отправки запроса, необходимо создать экземпляр объекта, который реализует интерфейс `Depositphotos\SDK\Resource\RequestInterface`
+## Requests and Responses
+Для отправки запросов, SDK позволяет работать с объектами как для запроса, так и для ответа. 
+Информация, необходимая для запроса, устанавливается путем передачи параметров для объекта, который вы создаете. 
+Ниже приведен пример создания объекта запроса для авторизации:
 
-## Responses
+```php
+use Depositphotos\SDK\Client;
+use Depositphotos\SDK\Resource\Regular\User\Request\LoginRequest;
+
+$client = Client::createRegularClient('apiKey');
+$request = new LoginRequest('username', 'password');
+```
+
 Результатом вызова операции ресурса является объект ответа, содержащий данные, возвращаемые API. Тип и содержимое объекта зависят от вызванной операции.
+Приведенный выше пример будет обрабатываться кодом, показанным ниже.
+
+```php
+$response = $client->user()->login($request);
+echo $response->getSessionId();
+```
 
 ## Exceptions
 Все ислючения, которые могут быть выброшены HTTP клиентом SDK, расширряют класс `Depositphotos\SDK\Exception\ClientException`, и содержат объекты запроса (`Psr\Http\Message\RequestInterface`) и ответа (`Psr\Http\Message\ResponseInterface`), если он был получен.
