@@ -1,3 +1,5 @@
+To start working with the Depositphotos API, you'll need an ApiKey, which can be found at https://depositphotos.net/service/api.html.
+
 ## Requirements
 
 * PHP 7.1 or greater
