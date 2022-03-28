@@ -90,7 +90,7 @@ $client->user()->moveUser($request);
 
 Registration new enterprise user application by specified username, email and password.  
 [**View API Doc**](https://api.depositphotos.com/doc/classes/Controllers.Libs.Enterprise.html#method_registerEnterpriseSubaccountAction)  
-The `registerSubAccount` method accepts the  [***RegisterSubAccountRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/User/Request/registerSubAccount.php) and will return the  [***RegisterSubAccountResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/User/Response/RegisterSubAccountResponse.php).
+The `registerSubAccount` method accepts the  [***RegisterSubAccountRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/User/Request/RegisterSubAccountRequest.php) and will return the  [***RegisterSubAccountResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/User/Response/RegisterSubAccountResponse.php).
 ```php
 $request = new RegisterSubAccountRequest('sessionId', 'username', 'example@mail.com', 'password');
 $response = $client->user()->registerSubAccount($request);
@@ -163,7 +163,7 @@ var_dump($response->getItems());
 ## License Resource
 Returns list licenses of group.  
 [**View API Doc**](https://api.depositphotos.com/doc/classes/Controllers.Libs.License.html#method_getLicenseOfGroupAction)  
-The `getLicenseOfGroup` method accepts the  [***GetLicensedItemsRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/License/Request/GetLicensedItemsRequest.php) and will return the  [***GetLicenseOfGroupResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/License/Response/GetLicenseOfGroupResponse.php).
+The `getLicenseOfGroup` method accepts the  [***GetLicenseOfGroupRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/License/Request/GetLicenseOfGroupRequest.php) and will return the  [***GetLicenseOfGroupResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/License/Response/GetLicenseOfGroupResponse.php).
 ```php
 $request = new GetLicenseOfGroupRequest('sessionId');
 $response = $client->license()->getLicenseOfGroup($request);
@@ -283,7 +283,7 @@ echo $response->getCount();
 
 Lists enterprise invoices of group.  
 [**View API Doc**](https://api.depositphotos.com/doc/classes/Controllers.Libs.Enterprise.html#method_getEnterpriseInvoiceListAction)  
-The `getInvoiceList` method accepts the  [***GetInvoiceListRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Invoice/Request/GetInvoiceListRequest.php) and will return the  [***GetInvoiceListResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Invoice/Request/GetInvoiceListResponse.php).
+The `getInvoiceList` method accepts the  [***GetInvoiceListRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Invoice/Request/GetInvoiceListRequest.php) and will return the  [***GetInvoiceListResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Invoice/Response/GetInvoiceListResponse.php).
 ```php
 $request = new GetInvoiceListRequest('sessionId', 10, 0, 'paid');
 $response = $client->invoice()->getInvoiceList($request);
