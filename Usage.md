@@ -275,9 +275,7 @@ echo $response->getHeight();
 echo $response->getContent();
 ```
 
-
-## Corporate
-### Subaccount Resource
+### Subaccount Resource (Corporate Client)
 Create a reseller's subaccount within an account that has an active plan, from which the file licenses will be purchased.  
 [**Api Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~createsubaccount)  
 The `createSubAccount` method accepts the  [***CreateSubAccountRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Corporate/SubAccount/Request/CreateSubAccountRequest.php) and will return the  [***CreateSubAccountResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Corporate/SubAccount/Response/CreateSubAccountResponse.php).
