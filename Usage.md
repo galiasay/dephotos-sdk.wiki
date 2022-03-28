@@ -7,7 +7,7 @@ $request = new LoginRequest('username', 'password');
 $response = $client->user()->login($request);
 
 echo $responce->getSessionId();
-echo $reponse->getUserId();
+echo $response->getUserId();
 ```
 
 API client logout.
@@ -28,7 +28,7 @@ $request = new RenewSessionRequest('sessionId');
 $responce = $client->user()->renewSession($request);
 
 echo $responce->getSessionId();
-echo $reponse->getUserId();
+echo $response->getUserId();
 ```
 
 Register a new user by username, email and password.
@@ -36,7 +36,7 @@ Register a new user by username, email and password.
 $request = new RegisterNewUserRequest('username', 'password', 'example@mail.com');
 $responce = $client->user()->registerNewUser($request);
 
-echo $reponse->getUserId();
+echo $response->getUserId();
 ```
 
 Change user's password.
@@ -50,12 +50,12 @@ Retrieve information about active subscriptions and available credits.
 $request = new AvailableFundsRequest('sessionId');
 $responce = $client->user()->availableFunds($request);
 
-echo $reponse->getBalance();
-echo $reponse->getCreditsAvailable();
-echo $reponse->getCreditsExpire();
-echo $reponse->getSubscriptionDownloadsTodayAvailable();
-echo $reponse->getLeftBonusFiles();
-echo $reponse->getBalance();
+echo $response->getBalance();
+echo $response->getCreditsAvailable();
+echo $response->getCreditsExpire();
+echo $response->getSubscriptionDownloadsTodayAvailable();
+echo $response->getLeftBonusFiles();
+echo $response->getBalance();
 ...
 ```
 
@@ -72,10 +72,10 @@ Returns user information.
 $request = new GetUserDataRequest('sessionId');
 $responce = $client->user()->getUserData($request);
 
-echo $reponse->getBalance();
-echo $reponse->getStatus();
-echo $reponse->getUsername();
-echo $reponse->getEmail();
+echo $response->getBalance();
+echo $response->getStatus();
+echo $response->getUsername();
+echo $response->getEmail();
 ...
 ```
 
@@ -86,9 +86,9 @@ Create lightbox.
 $request = new CreateLightboxRequest('sessionId', 'Title', 'Description');
 $responce = $client->lightbox()->createLightbox($request);
 
-echo $reponse->getId();
-echo $reponse->getTitle();
-echo $reponse->getDescription();
+echo $response->getId();
+echo $response->getTitle();
+echo $response->getDescription();
 ...
 ```
 
@@ -99,9 +99,9 @@ Retrieve the existing lightboxes with their parameters in list form.
 $request = new GetLightboxRequest(123);
 $responce = $client->lightbox()->getLightbox($request);
 
-echo $reponse->getId();
-echo $reponse->getTitle();
-echo $reponse->getDescription();
+echo $response->getId();
+echo $response->getTitle();
+echo $response->getDescription();
 ...
 ```
 
@@ -112,9 +112,9 @@ Update the title, description, and/or public status of a lightbox.
 $request = new UpdateLightboxRequest('sessionId', 123, 'New Title');
 $responce = $client->lightbox()->updateLightbox($request);
 
-echo $reponse->getId();
-echo $reponse->getTitle();
-echo $reponse->getDescription();
+echo $response->getId();
+echo $response->getTitle();
+echo $response->getDescription();
 ...
 ```
 
@@ -133,7 +133,7 @@ Add item to lightbox.
 $request = new AddToLightboxRequest('sessionId', 123, 1234);
 $responce = $client->lightbox()->addToLightbox($request);
 
-var_dump($reponse->getItems());
+var_dump($response->getItems());
 ```
 
 Delete item from lightbox.
@@ -328,7 +328,7 @@ $request = new LoginRequest('username', 'password');
 $response = $client->user()->login($request);
 
 echo $responce->getSessionId();
-echo $reponse->getUserId();
+echo $response->getUserId();
 ```
 
 Logout method.
