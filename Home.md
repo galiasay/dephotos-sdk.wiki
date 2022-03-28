@@ -19,7 +19,7 @@ $client = new Client($httpConfigurator);
 ```
 
 ## Exceptions
-Все ислючения, которые могут быть выброшены HTTP клиентом SDK, расширряют класс `Depositphotos\SDK\Exception\ClientException`, и содедержат объекты запроса (`Psr\Http\Message\RequestInterface`) и ответа (`Psr\Http\Message\ResponseInterface`), если он был получен.
+Все ислючения, которые могут быть выброшены HTTP клиентом SDK, расширряют класс `Depositphotos\SDK\Exception\ClientException`, и содержат объекты запроса (`Psr\Http\Message\RequestInterface`) и ответа (`Psr\Http\Message\ResponseInterface`), если он был получен.
 
 Ниже перечислен список возможных исключечений:
 * `Depositphotos\SDK\Exception\AuthenticationException`
