@@ -1,4 +1,4 @@
-### User Resource
+## User Resource
 Authentication of API client by specified username and password returning a unique session identifier. Only for api key owner.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~login~and~dp~apikey~dp~login~user~dp~login~password)  
 The `login` method accepts the  [***LoginRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/User/Request/LoginRequest.php) and will return the  [***LoginResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/User/Response/LoginResponse.php).
@@ -104,7 +104,7 @@ echo $response->getEmail();
 ...
 ```
 
-### Item Resource
+## Item Resource
 Get info about files count.   
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getfilescount~and~dp~apikey~dp~type)  
 The `getFilesCount` method accepts the  [***GetFilesCountRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Item/Request/GetFilesCountRequest.php) and will return the  [***GetFilesCountResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Item/Response/GetFilesCountResponse.php).
@@ -140,7 +140,7 @@ var_dump($response->getActive());
 var_dump($response->getInactive());
 ```
 
-### Lightbox Resource
+## Lightbox Resource
 Create lightbox.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~createlightbox~and~dp~apikey~dp~session~id~dp~lightbox~public~dp~lightbox~title~dp~lightbox~description~dp~lightbox~keywords)  
 The `createLightbox` method accepts the  [***CreateLightboxRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Lightbox/Request/CreateLightboxRequest.php) and will return the  [***CreateLightboxResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Lightbox/Response/CreateLightboxResponse.php).
@@ -213,7 +213,7 @@ $request = new RemoveFromLightboxRequest('sessionId', 123, 1234);
 $client->lightbox()->removeFromLightbox($request);
 ```
 
-### Purchase Resource
+## Purchase Resource
 Debit a certain ammount from account and retrieve a link to purchased item.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getmedia~and~dp~apikey~dp~session~id~dp~media~id~dp~media~option~dp~media~license~dp~subscription~id)  
 The `getMedia` method accepts the  [***GetMediaRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Purchase/Request/GetMediaRequest.php) and will return the  [***GetMediaResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Purchase/Response/GetMediaResponse.php).
@@ -253,7 +253,7 @@ echo $response->getCount();
 var_dump($response->getPurchases());
 ```
 
-### Search Resource
+## Search Resource
 Retrieve list of items that meet the search criteria.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~search~dp~apikey~dp~domain~dp~search~query~dp~search~sort~dp~search~limit~dp~search~offset~dp~search~color~dp~search~nudity~dp~illustration~dp~search~user~dp~search~username~dp~search~date1~dp~search~date2~dp~search~orientation~dp~search~imagesize~dp~exclude~keywords~dp~search~photo~dp~search~vector~dp~search~video~dp~search~editorial~dp~tracking~url~dp~country~excluded~dp~full~info~dp~watermark~dp~translate~items~dp~lang~dp~search~correction~dp~search~height~dp~search~width~dp~search~max~height~dp~search~max~width~dp~search~dimension~units~dp~image~url~dp~search~gender~dp~search~age~dp~search~race~dp~search~quantity~dp~item~permission~dp~unlimited~essential)  
 The `search` method accepts the  [***SearchRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Search/Request/SearchRequest.php) and will return the  [***SearchResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Search/Response/SearchResponse.php).
@@ -302,7 +302,7 @@ var_dump($response->getSizes());
 var_dump($response->getSimilar());
 ```
 
-### Legals Resource
+## Legals Resource
 Retrieve available legal documents in list form.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post)  
 The `getLegalsList` method accepts the  [***GetLegalsListRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Legals/Request/GetLegalsListRequest.php) and will return the  [***GetLegalsListResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Legals/Response/GetLegalsListResponse.php).
@@ -324,7 +324,7 @@ $responce = $client->legals()->getLegalDocument($request);
 echo $response->getDocument();
 ```
 
-### Tools Resource
+## Tools Resource
 API access to an AI-powered tool for automated removal of backgrounds from JPG and PNG images. The algorithms recognize an image’s background and foreground, and creates a PNG file with an object on a transparent background.
 
 To integrate the tool with your product and start processing images on your website, select an API plan with a monthly limit of images that meets your needs.  
@@ -339,7 +339,7 @@ echo $response->getHeight();
 echo $response->getContent();
 ```
 
-### Subaccount Resource (Corporate)
+## Subaccount Resource (Corporate)
 Create a reseller's subaccount within an account that has an active plan, from which the file licenses will be purchased.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~createsubaccount)  
 The `createSubAccount` method accepts the  [***CreateSubAccountRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Corporate/SubAccount/Request/CreateSubAccountRequest.php) and will return the  [***CreateSubAccountResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Corporate/SubAccount/Response/CreateSubAccountResponse.php).
