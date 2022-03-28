@@ -329,7 +329,7 @@ API access to an AI-powered tool for automated removal of backgrounds from JPG a
 
 To integrate the tool with your product and start processing images on your website, select an API plan with a monthly limit of images that meets your needs.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~removebg)  
-The `removeBg` method accepts the  [***RemoveBgRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Tools/Request/RemoveBgRequest.php) and will return the  [***RemoveBgResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Tools/Response/RemoveBgRequest.php).
+The `removeBg` method accepts the  [***RemoveBgRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Tools/Request/RemoveBgRequest.php) and will return the  [***RemoveBgResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Tools/Response/RemoveBgResponse.php).
 ```php
 $request = new RemoveBgRequest('sessionId', new Url('http://path/to/image'));
 $responce = $client->tools()->removeBg($request);
