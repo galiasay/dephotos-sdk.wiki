@@ -122,7 +122,7 @@ var_dump($response->getItems());
 
 Check status of item(s) specified (active/inactive)..   
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~checkitemsstatus~and~dp~apikey~dp~ids)  
-The `checkItemsStatus` method accepts the  [***CheckItemsStatusRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Item/Request/CheckItemsStatusRequest.php) and will return the  [***CheckItemsStatusResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Item/Response/CheckItemsStatusResponse.php).
+The `checkItemsStatus` method accepts the  [***CheckItemsStatusRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Item/Request/CheckItemsStatusRequest.php) and will return the  [***CheckItemsStatusResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Item/Response/CheckItemsStatusResponse.php).
 ```php
 $request = new CheckItemsStatusRequest([123, 1234]);
 $response = $client->item()->checkItemsStatus($request);
@@ -225,6 +225,17 @@ echo $response->getDownloadLink();
 echo $response->getLicenseId();
 echo $response->getMethod();
 ...
+```
+
+Returning a list of items purchased by the API client.  
+[**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getpurchases~and~dp~apikey~dp~session~id~dp~limit~dp~offset~dp~sort~field~dp~sort~type~dp~item~id~dp~size~dp~datetime~format)  
+The `getPurchases` method accepts the  [***GetPurchasesRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Purchase/Request/GetPurchasesRequest.php) and will return the  [***GetPurchasesResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Purchase/Response/GetPurchasesResponse.php).
+```php
+$request = new GetPurchasesRequest('sessionId', 10, 0);
+$responce = $client->purchase()->getPurchases($request);
+
+echo $response->getCount();
+var_dump($response->getPurchases());
 ```
 
 ### Search Resource
