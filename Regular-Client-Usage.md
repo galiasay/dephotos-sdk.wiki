@@ -10,6 +10,7 @@ $response = $client->user()->login($request);
 echo $responce->getSessionId();
 echo $response->getUserId();
 ```
+***
 
 API client logout.  
 [**View  API Doc Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~logout~and~dp~apikey~dp~session~id)  
@@ -18,6 +19,7 @@ The `logout` method accepts the  [***LogoutRequest***](https://github.com/galias
 $request = new LogoutRequest('sessionId');
 $client->user()->logout($request);
 ```
+***
 
 Send password recovery email to user.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~recoverpassword~and~dp~apikey~dp~login~user~dp~login~email)  
@@ -26,6 +28,7 @@ The `recoverPassword` method accepts the  [***RecoverPasswordRequest***](https:/
 $request = new RecoverPasswordRequest('username', 'example@mail.com');
 $client->user()->recoverPassword($request);
 ```
+***
 
 Renew session expiration timestamp for current logged in user.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~renewsession)  
@@ -37,6 +40,7 @@ $responce = $client->user()->renewSession($request);
 echo $responce->getSessionId();
 echo $response->getUserId();
 ```
+***
 
 Register a new user by username, email and password.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~registernewuser)  
@@ -47,6 +51,7 @@ $responce = $client->user()->registerNewUser($request);
 
 echo $response->getUserId();
 ```
+***
 
 Change user's password.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~changepassword~and~dp~apikey~dp~session~id~dp~old~password~dp~new~password)  
@@ -55,6 +60,7 @@ The `changePassword` method accepts the  [***ChangePasswordRequest***](https://g
 $request = new ChangePasswordRequest('sessionId', 'oldPassword', 'newPassword');
 $client->user()->changePassword($request);
 ```
+***
 
 Retrieve information about active subscriptions and available credits.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~availablefunds~and~dp~apikey~dp~session~id~dp~datetime~format)  
@@ -71,6 +77,7 @@ echo $response->getLeftBonusFiles();
 echo $response->getBalance();
 ...
 ```
+***
 
 Update user information.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~updateuser~and~dp~apikey~dp~session~id~dp~email~dp~first~name~dp~last~name~dp~username~dp~gender~dp~address~dp~city~dp~state~dp~zip~dp~country~dp~timezone~dp~phone~dp~news~dp~company~dp~business~name~dp~business~phone~dp~website~dp~facebook~dp~occupation~dp~biography~dp~industry)  
@@ -81,6 +88,7 @@ $request->setFirstName('Firstname');
 $request->setLasttName('Lasttname');
 $client->user()->updateUser($request);
 ```
+***
 
 Returns user information.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getuserdata~and~dp~apikey~dp~session~id~dp~user~id~dp~datetime~format)  
@@ -107,6 +115,7 @@ $response = $client->item()->getFilesCount($request);
 echo $response->getCount();
 ...
 ```
+***
 
 Retrieve list of free files from http://depositphotos.com/free-files.html page.   
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getfreefiles~and~dp~apikey~dp~limit~dp~offset~dp~type~dp~shuffle)  
@@ -118,6 +127,7 @@ $response = $client->item()->getFreeFiles($request);
 echo $response->getCount();
 var_dump($response->getItems());
 ```
+***
 
 Check status of item(s) specified (active/inactive)..   
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~checkitemsstatus~and~dp~apikey~dp~ids)  
@@ -143,6 +153,7 @@ echo $response->getTitle();
 echo $response->getDescription();
 ...
 ```
+***
 
 Retrieve the existing lightboxes with their parameters in list form.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getlightbox~and~dp~apikey~dp~limit~dp~offset~dp~lightbox~id~dp~datetime~format)  
@@ -157,6 +168,7 @@ echo $response->getTitle();
 echo $response->getDescription();
 ...
 ```
+***
 
 Update the title, description, and/or public status of a lightbox.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~updatelightbox)  
@@ -171,6 +183,7 @@ echo $response->getTitle();
 echo $response->getDescription();
 ...
 ```
+***
 
 Delete lightbox.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~removelightbox~and~dp~apikey~dp~session~id~dp~lightbox~id)  
@@ -180,6 +193,7 @@ The `removeLightbox` method accepts the  [***RemoveLightboxRequest***](https://g
 $request = new RemoveLightboxRequest('sessionId', 123);
 $client->lightbox()->removeLightbox($request);
 ```
+***
 
 Add item to lightbox.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~addtolightbox~and~dp~apikey~dp~session~id~dp~lightbox~id~dp~media~id)  
@@ -212,6 +226,7 @@ echo $response->getLicenseId();
 echo $response->getMethod();
 ...
 ```
+***
 
 Return a link to download a previously purchased item.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~redownload~and~dp~apikey~dp~session~id~dp~license~id~dp~subaccount~id~dp~subaccount~license~id)  
@@ -225,6 +240,7 @@ echo $response->getLicenseId();
 echo $response->getMethod();
 ...
 ```
+***
 
 Returning a list of items purchased by the API client.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getpurchases~and~dp~apikey~dp~session~id~dp~limit~dp~offset~dp~sort~field~dp~sort~type~dp~item~id~dp~size~dp~datetime~format)  
@@ -249,6 +265,7 @@ echo $response->getCount();
 echo $response->getHash();
 var_dump($response->getItems());
 ```
+***
 
 Retrieve all media related to specified item (model, similar, and/or serie) in list form.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getrelated~and~dp~apikey~dp~related~type~dp~search~item~id~dp~lang~dp~offset~dp~limit)  
@@ -260,6 +277,7 @@ $responce = $client->search()->getRelated($request);
 echo $response->getCount();
 var_dump($response->getItems());
 ```
+***
 
 Retrieve all hints (suggestions) for search string or its part.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~searchhint~and~dp~apikey~dp~search~prefix~dp~language)  
@@ -270,6 +288,7 @@ $responce = $client->search()->searchHints($request);
 
 var_dump($response->getHints());
 ```
+***
 
 Retrieve all information about the media item.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getmediadata~and~dp~apikey~dp~full~similar~dp~media~id~dp~domain~dp~datetime~format~dp~translate~items~dp~country~excluded~dp~lang~dp~search~layout)  
@@ -293,6 +312,7 @@ $responce = $client->legals()->getLegalsList($request);
 
 var_dump($response->getLegals());
 ```
+***
 
 Retrieve requested document.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getlegaldocument~and~dp~apikey~dp~legal~name~dp~lang)  
@@ -329,6 +349,7 @@ $responce = $client->subAccount()->createSubAccount($request);
 
 echo $response->getSubAccountId();
 ```
+***
 
 Update some information pertaining to a specific subaccount.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~updatesubaccount)  
@@ -340,6 +361,7 @@ $responce = $client->subAccount()->updateSubAccount($request);
 
 echo $response->getSubAccountId();
 ```
+***
 
 Delete a reseller's subaccount.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~deletesubaccount)  
@@ -350,6 +372,7 @@ $responce = $client->subAccount()->deleteSubAccount($request);
 
 echo $response->getSubAccountId();
 ```
+***
 
 Retrieve a list of a subaccount’s credit status.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getcreditstatus)  
@@ -363,6 +386,7 @@ echo $response->getSubscriptionAmount();
 echo $response->getInvoiceAmount();
 echo $response->getFilesAmount();
 ```
+***
 
 Retrieve data for a reseller subaccount.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getsubaccountdata)  
@@ -377,6 +401,7 @@ echo $response->getInvoiceAmount();
 echo $response->getFilesAmount();
 var_dump($response->getSubscriptions());
 ```
+***
 
 Retrieve a list of purchases made by a subaccount.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getsubaccountpurchases)  
@@ -387,6 +412,7 @@ $responce = $client->subAccount()->getSubAccountPurchases($request);
 
 var_dump($response->getPurchases());
 ```
+***
 
 Retrieve a list of reseller subaccounts.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getsubaccounts)  
