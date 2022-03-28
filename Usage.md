@@ -214,7 +214,7 @@ echo $response->getMethod();
 ...
 ```
 
-Return a link to download a previously purchased image.  
+Return a link to download a previously purchased item.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~redownload~and~dp~apikey~dp~session~id~dp~license~id~dp~subaccount~id~dp~subaccount~license~id)  
 The `reDownload` method accepts the  [***ReDownloadRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Purchase/Request/ReDownloadRequest.php) and will return the  [***ReDownloadResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Regular/Purchase/Response/ReDownloadResponse.php).
 ```php
