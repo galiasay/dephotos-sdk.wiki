@@ -10,14 +10,6 @@
 ## Responses
 Результатом вызова операции ресурса является объект ответа, содержащий данные, возвращаемые API. Тип и содержимое объекта зависят от вызванной операции.
 
-## Custom HTTP Client
-SDK использует [**Guzzle**](https://docs.guzzlephp.org/) в качестве HTTP-клиента по умолчанию, но вы можете подключить свой собственный HTTP-клиент. Для этого необходимо реализовать интерфейс `Psr\Http\Client\ClientInterface` и передать объект клиенту:
-```php
-$customClient = new CustomClient();
-$httpConfigurator = new HttpConfigurator('apiKey', 'https://api.depositphotos.com', $customClient);
-$client = new Client($httpConfigurator);
-```
-
 ## Exceptions
 Все ислючения, которые могут быть выброшены HTTP клиентом SDK, расширряют класс `Depositphotos\SDK\Exception\ClientException`, и содержат объекты запроса (`Psr\Http\Message\RequestInterface`) и ответа (`Psr\Http\Message\ResponseInterface`), если он был получен.
 
@@ -32,3 +24,11 @@ $client = new Client($httpConfigurator);
 * `Depositphotos\SDK\Exception\NotAllowedValueException`
 * `Depositphotos\SDK\Exception\UndefinedCommandException`
 * `Depositphotos\SDK\Exception\ClientException`
+
+## Custom HTTP Client
+SDK использует [**Guzzle**](https://docs.guzzlephp.org/) в качестве HTTP-клиента по умолчанию, но вы можете подключить свой собственный HTTP-клиент. Для этого необходимо реализовать интерфейс `Psr\Http\Client\ClientInterface` и передать объект клиенту:
+```php
+$customClient = new CustomClient();
+$httpConfigurator = new HttpConfigurator('apiKey', 'https://api.depositphotos.com', $customClient);
+$client = new Client($httpConfigurator);
+```
