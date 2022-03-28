@@ -1,4 +1,4 @@
-To start working with the Depositphotos API, you'll need an ApiKey, which can be found at https://depositphotos.net/service/api.html.
+To start working with the Depositphotos API, you'll need an ApiKey, which can be found at https://depositphotos.com/service/api.html.
 
 ## Requirements
 
