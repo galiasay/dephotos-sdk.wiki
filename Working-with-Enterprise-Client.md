@@ -294,7 +294,7 @@ var_dump($response->getInvoices());
 ## Statistics Resource
 Get user enterprise statistics by dates.  
 [**View API Doc**](https://api.depositphotos.com/doc/classes/Controllers.Libs.Enterprise.html#method_getEnterpriseStatisticsDatesAction)  
-The `getStatistics` method accepts the  [***GetStatisticsRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/) and will return the  [***GetStatisticsResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/).
+The `getStatistics` method accepts the  [***GetStatisticsRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Statistics/Request/GetStatisticsRequest.php) and will return the  [***GetStatisticsResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Statistics/Response/GetStatisticsResponse.php).
 ```php
 $request = new GetStatisticsRequest('sessionId', new DateTime('2022-01-01'), new DateTime('2022-02-01'), 10, 0);
 $response $client->statistics()->getStatistics($request);
@@ -306,7 +306,7 @@ var_dump($response->getStatistics());
 
 What items were downloaded, licensed or transferred by user id during start date - end date.  
 [**View API Doc**](https://api.depositphotos.com/doc/classes/Controllers.Libs.Enterprise.html#method_getEnterpriseStatisticsItemsAction)  
-The `getItemStatistics` method accepts the  [***GetItemStatisticsRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/) and will return the  [***GetItemStatisticsResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/).
+The `getItemStatistics` method accepts the  [***GetItemStatisticsRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Statistics/Request/GetItemStatisticsRequest.php) and will return the  [***GetItemStatisticsResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Statistics/Response/GetItemStatisticsResponse.php).
 ```php
 $request = new GetItemStatisticsRequest('sessionId', 123, new DateTime('2022-01-01'), new DateTime('2022-02-01'), 10, 0);
 $response = $client->statistics()->getItemStatistics($request);
@@ -318,7 +318,7 @@ var_dump($response->getStatistics());
 
 Get user enterprise statistics by dates (total).  
 [**View API Doc**](https://api.depositphotos.com/doc/classes/Controllers.Libs.Enterprise.html#method_getEnterpriseStatisticsTotalAction)  
-The `getTotalStatistics` method accepts the  [***GetTotalStatisticsRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/) and will return the  [***GetTotalStatisticsResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/).
+The `getTotalStatistics` method accepts the  [***GetTotalStatisticsRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Statistics/Request/GetTotalStatisticsRequest.php) and will return the  [***GetTotalStatisticsResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Statistics/Response/GetTotalStatisticsResponse.php).
 ```php
 $request = new GetTotalStatisticsRequest('sessionId', new DateTime('2022-01-01'), new DateTime('2022-02-01'), 10, 0);
 $response = $client->statistics()->getTotalStatistics($request);
