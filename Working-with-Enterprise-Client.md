@@ -226,7 +226,7 @@ Returns a link to complimentary download file for enterprises users only.
 The `complimentaryDownload` method accepts the  [***ComplimentaryDownloadRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Item/Request/ComplimentaryDownloadRequest.php) and will return the  [***ComplimentaryDownloadResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Item/Response/ComplimentaryDownloadResponse.php).
 ```php
 $request = new ComplimentaryDownloadRequest('sessionId', 123, 'xl');
-$response = $client->license()->complimentaryDownload($request);
+$response = $client->item()->complimentaryDownload($request);
 
 echo $response->getDownloadUrl();
 ```
@@ -237,7 +237,7 @@ Returns all complimentary downloads for current enterprise user's group.
 The `getGroupCompDownloads` method accepts the  [***GetGroupCompDownloadsRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Item/Request/GetGroupCompDownloadsRequest.php) and will return the  [***GetGroupCompDownloadsResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Item/Response/GetGroupCompDownloadsResponse.php).
 ```php
 $request = new GetGroupCompDownloadsRequest('sessionId', 10, 0, 'unpaid');
-$response = $client->license()->getGroupCompDownloads($request);
+$response = $client->item()->getGroupCompDownloads($request);
 
 echo $response->getCount();
 var_dump($response->getDownloads());
