@@ -44,6 +44,6 @@ echo $response->getSessionId();
 SDK использует [**Guzzle**](https://docs.guzzlephp.org/) в качестве HTTP-клиента по умолчанию, но вы можете подключить свой собственный HTTP-клиент. Для этого необходимо реализовать интерфейс `Psr\Http\Client\ClientInterface` и передать объект клиенту:
 ```php
 $customClient = new CustomClient();
-$httpConfigurator = new HttpConfigurator('apiKey', 'https://api.depositphotos.com', $customClient);
+$httpConfigurator = new HttpConfigurator('apiKey', $customClient);
 $client = new Client($httpConfigurator);
 ```
