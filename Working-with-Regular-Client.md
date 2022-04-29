@@ -131,7 +131,7 @@ var_dump($response->getItems());
 
 Check status of item(s) specified (active/inactive)..   
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~checkitemsstatus~and~dp~apikey~dp~ids)  
-The `checkItemsStatus` method accepts the  [***CheckItemsStatusRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Item/Request/CheckItemsStatusRequest.php) and will return the  [***CheckItemsStatusResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Item/Response/CheckItemsStatusResponse.php).
+The `checkItemsStatus` method accepts the  [***CheckItemsStatusRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Item/Request/CheckItemsStatusRequest.php) and will return the  [***CheckItemsStatusResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Item/Response/CheckItemsStatusResponse.php).
 ```php
 $request = new CheckItemsStatusRequest([123, 1234]);
 $response = $client->item()->checkItemsStatus($request);
@@ -244,7 +244,7 @@ echo $response->getMethod();
 
 Returning a list of items purchased by the API client.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getpurchases~and~dp~apikey~dp~session~id~dp~limit~dp~offset~dp~sort~field~dp~sort~type~dp~item~id~dp~size~dp~datetime~format)  
-The `getPurchases` method accepts the  [***GetPurchasesRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Purchase/Request/GetPurchasesRequest.php) and will return the  [***GetPurchasesResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Purchase/Response/GetPurchasesResponse.php).
+The `getPurchases` method accepts the  [***GetPurchasesRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Purchase/Request/GetPurchasesRequest.php) and will return the  [***GetPurchasesResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Purchase/Response/GetPurchasesResponse.php).
 ```php
 $request = new GetPurchasesRequest('sessionId', 10, 0);
 $responce = $client->purchase()->getPurchases($request);
@@ -256,7 +256,7 @@ var_dump($response->getPurchases());
 ## Search Resource
 Retrieve list of items that meet the search criteria.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~search~dp~apikey~dp~domain~dp~search~query~dp~search~sort~dp~search~limit~dp~search~offset~dp~search~color~dp~search~nudity~dp~illustration~dp~search~user~dp~search~username~dp~search~date1~dp~search~date2~dp~search~orientation~dp~search~imagesize~dp~exclude~keywords~dp~search~photo~dp~search~vector~dp~search~video~dp~search~editorial~dp~tracking~url~dp~country~excluded~dp~full~info~dp~watermark~dp~translate~items~dp~lang~dp~search~correction~dp~search~height~dp~search~width~dp~search~max~height~dp~search~max~width~dp~search~dimension~units~dp~image~url~dp~search~gender~dp~search~age~dp~search~race~dp~search~quantity~dp~item~permission~dp~unlimited~essential)  
-The `search` method accepts the  [***SearchRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Search/Request/SearchRequest.php) and will return the  [***SearchResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Search/Response/SearchResponse.php).
+The `search` method accepts the  [***SearchRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Search/Request/SearchRequest.php) and will return the  [***SearchResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Search/Response/SearchResponse.php).
 ```php
 $request = new SearchRequest('cat', 10, 0);
 $responce = $client->search()->search($request);
@@ -269,7 +269,7 @@ var_dump($response->getItems());
 
 Retrieve all media related to specified item (model, similar, and/or serie) in list form.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getrelated~and~dp~apikey~dp~related~type~dp~search~item~id~dp~lang~dp~offset~dp~limit)  
-The `getRelated` method accepts the  [***GetRelatedRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Search/Request/GetRelatedRequest.php) and will return the  [***GetRelatedResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Search/Response/GetRelatedResponse.php).
+The `getRelated` method accepts the  [***GetRelatedRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Search/Request/GetRelatedRequest.php) and will return the  [***GetRelatedResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Search/Response/GetRelatedResponse.php).
 ```php
 $request = new GetRelatedRequest(1234, 'similar', 10, 0);
 $responce = $client->search()->getRelated($request);
@@ -281,7 +281,7 @@ var_dump($response->getItems());
 
 Retrieve all hints (suggestions) for search string or its part.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~searchhint~and~dp~apikey~dp~search~prefix~dp~language)  
-The `searchHints` method accepts the  [***SearchHintsRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Search/Request/SearchHintsRequest.php) and will return the  [***SearchHintsResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Search/Response/SearchHintsResponse.php).
+The `searchHints` method accepts the  [***SearchHintsRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Search/Request/SearchHintsRequest.php) and will return the  [***SearchHintsResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Search/Response/SearchHintsResponse.php).
 ```php
 $request = new SearchHintsRequest('cat', 'en');
 $responce = $client->search()->searchHints($request);
@@ -292,7 +292,7 @@ var_dump($response->getHints());
 
 Retrieve all information about the media item.  
 [**View API Doc**](https://api.depositphotos.com/doc2/#/post~dp~command~getmediadata~and~dp~apikey~dp~full~similar~dp~media~id~dp~domain~dp~datetime~format~dp~translate~items~dp~country~excluded~dp~lang~dp~search~layout)  
-The `getMediaData` method accepts the  [***GetMediaDataRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Search/Request/GetMediaDataRequest.php) and will return the  [***GetMediaDataResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Search/Response/GetMediaDataResponse.php).
+The `getMediaData` method accepts the  [***GetMediaDataRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Search/Request/GetMediaDataRequest.php) and will return the  [***GetMediaDataResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Common/Search/Response/GetMediaDataResponse.php).
 ```php
 $request = new GetMediaDataRequest(1234);
 $responce = $client->search()->getMediaData($request);
