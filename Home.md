@@ -1,14 +1,13 @@
 ## Usage Summary
-Для использования Depositphotos SDK, необходимо создать объект клиента (`Regular`, `Corporate` or `Enterprise`). Каждый клиент имеет свой набор ресурсов, для которых предоставлен доступ. Объекты ресурсов имеют методы, соответствующие каждой доступной операции. Метод принимает объект запроса, содержащий параметры, которые необходимо передать. Вызов метода выполняет соответствующую операцию и возвращает объект ответа.
+To use the Depositphotos SDK, you need to create a client object (Regular, Corporate, or Enterprise). Each client has its own set of resources to which access is granted. Resource objects have methods corresponding to each available operation. A method accepts a request object containing the parameters to be transferred. Requesting the method executes the corresponding operation and returns the response object.
 
 ## Resources
-Каждый ресурсный объект представляет собой один ресурс Depositphots (например: `user`, `item`, `lightbox`). Они содержат методы, которые можно над ними выполнить.
+Each resource object is a single Depositphotos resource (for example, user, item, lightbox). They contain methods that can be executed on them.
 
 ## Requests and Responses
-Для отправки запросов, SDK позволяет работать с объектами как для запроса, так и для ответа.  
-Информация, необходимая для запроса, устанавливается путем передачи параметров для объекта, который вы создаете.  
-Ниже приведен пример создания объекта запроса для авторизации:
-
+For sending requests, the SDK allows you to work with objects for both the request and the response.
+The information needed for the request is set by passing parameters for the object you create.
+Below is an example of creating a request object for authorization:
 ```php
 use Depositphotos\SDK\Client;
 use Depositphotos\SDK\Resource\Regular\User\Request\LoginRequest;
@@ -17,18 +16,17 @@ $client = Client::createRegularClient('apiKey');
 $request = new LoginRequest('username', 'password');
 ```
 
-Результатом вызова операции ресурса является объект ответа, содержащий данные, возвращаемые API. Тип и содержимое объекта зависят от вызванной операции.  
-Приведенный выше пример будет обрабатываться кодом, показанным ниже:
-
+The result of a resource operation request is a response object containing data returned by the API. The type and contents of the object depend on the requested operation.
+The above example will be handled by the following code:
 ```php
 $response = $client->user()->login($request);
 echo $response->getSessionId();
 ```
 
 ## Exceptions
-Все ислючения, которые могут быть выброшены HTTP клиентом SDK, расширряют класс `Depositphotos\SDK\Exception\ClientException`, и содержат объекты запроса (`Psr\Http\Message\RequestInterface`) и ответа (`Psr\Http\Message\ResponseInterface`), если он был получен.
+All exceptions that might occur in HTTP with the SDK client extend the Depositphotos\SDK\Exception\ClientException class and contain the request (Psr\Http\Message\RequestInterface) and response (Psr\Http\Message\ResponseInterface) objects, if it was received.
 
-Ниже перечислен список возможных исключечений:
+Below is a list of possible exceptions:
 * `Depositphotos\SDK\Exception\AuthenticationException`
 * `Depositphotos\SDK\Exception\InternalErrorException`
 * `Depositphotos\SDK\Exception\InvalidApiKeyException`
@@ -41,7 +39,7 @@ echo $response->getSessionId();
 * `Depositphotos\SDK\Exception\ClientException`
 
 ## Custom HTTP Client
-SDK использует [**Guzzle**](https://docs.guzzlephp.org/) в качестве HTTP-клиента по умолчанию, но вы можете подключить свой собственный HTTP-клиент. Для этого необходимо реализовать интерфейс `Psr\Http\Client\ClientInterface` и передать объект клиенту:
+The SDK uses Guzzle as the default HTTP-client, but you can connect your own HTTP-client. To do this you need to implement Psr\Http\Client\ClientInterface and pass the object to the client:
 ```php
 $customClient = new CustomClient();
 $httpConfigurator = new HttpConfigurator('apiKey', $customClient);
