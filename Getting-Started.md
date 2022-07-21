@@ -10,7 +10,7 @@ To start working with the Depositphotos API, you'll need an ApiKey, which can be
 The Depositphotos PHP SDK can be installed through Composer.
 
 ```bash
-composer require depositphotos/sdk
+composer require depositphotos/api-sdk-php
 ```
 
 ## Usage
