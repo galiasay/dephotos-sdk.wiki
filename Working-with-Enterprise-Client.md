@@ -79,15 +79,6 @@ $client->user()->deleteUser($request);
 ```
 ***
 
-Move Enterprise user from one group to another within the same structure.  
-[**View API Doc**](https://api.depositphotos.com/doc/classes/Controllers.Libs.Enterprise.html#method_moveEnterpriseUserAction)  
-The `moveUser` method accepts the  [***MoveUserRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/User/Request/MoveUserRequest.php).
-```php
-$request = new MoveUserRequest('sessionId', 123, 124);
-$client->user()->moveUser($request);
-```
-***
-
 Registration new enterprise user application by specified username, email and password.  
 [**View API Doc**](https://api.depositphotos.com/doc/classes/Controllers.Libs.Enterprise.html#method_registerEnterpriseSubaccountAction)  
 The `registerSubAccount` method accepts the  [***RegisterSubAccountRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/User/Request/RegisterSubAccountRequest.php) and will return the  [***RegisterSubAccountResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/User/Response/RegisterSubAccountResponse.php).
@@ -109,19 +100,6 @@ $response = $client->user()->getGroup($request);
 echo $response->getGroupId();
 echo $response->getBalance();
 echo $response->isPostPayment();
-...
-```
-***
-
-Returns enterprise user's group list.  
-[**View API Doc**](https://api.depositphotos.com/doc/classes/Controllers.Libs.Enterprise.html#method_getUserEnterpriseStructureAction)  
-The `getStructure` method accepts the  [***GetStructureRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/User/Request/GetStructureRequest.php) and will return the  [***GetStructureResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/User/Response/GetStructureResponse.php).
-```php
-$request = new GetStructureRequest('sessionId');
-$response = $client->user()->getStructure($request);
-
-echo $response->getCount();
-var_dump($response->getGroups());
 ...
 ```
 
@@ -267,17 +245,6 @@ echo $response->getNumber();
 echo $response->getState();
 echo $response->getTotal();
 ...
-```
-***
-
-Enterprise group invoices count.  
-[**View API Doc**](https://api.depositphotos.com/doc/classes/Controllers.Libs.Enterprise.html#method_getEnterpriseInvoiceCountAction)  
-The `getInvoiceCount` method accepts the  [***GetInvoiceCountRequest***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Invoice/Request/GetInvoiceCountRequest.php) and will return the  [***GetInvoiceCountResponse***](https://github.com/galiasay/dephotos-sdk/blob/master/src/Resource/Enterprise/Invoice/Response/GetInvoiceCountResponse.php).
-```php
-$request = new GetInvoiceCountRequest('sessionId', 'paid');
-$response = $client->invoice()->getInvoiceCount($request);
-
-echo $response->getCount();
 ```
 ***
 
